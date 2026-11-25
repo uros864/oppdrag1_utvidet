@@ -1,0 +1,15 @@
+{%extends "base.html"%}
+{%block content%}
+<h1>Registrer kunde</h1>
+<form action="{{url_for('lagre_kunde')}}" method="POST">
+    <label for="navn">Navn (obligatorisk)</label>
+    <input id="navn" name="navn" maxlength="100" autocomplete="name" required>
+
+    <label for="epost">Epost (obligatorisk)</label>
+    <input type="email" name="epost" id="epost" maxlength="150" 
+            autocomplete="email" required>
+
+    <button type="submit">Lagre kunde</button>
+</form>
+
+{%endblock%}

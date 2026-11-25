@@ -1,0 +1,51 @@
+{% extends "base.html" %} 
+
+{% block title %}bestilling{% endblock %} 
+
+{% block content %} 
+
+    <h1>Bestill biletter her</h1>
+
+
+<form method="POST">
+
+    <label for="navn">Kjøperens navn:</label>
+    <input type="text" id="navn" name="navn" required 
+    oninvalid="this.setCustomValidity('Skriv inn navnet ditt her')" 
+    oninput="this.setCustomValidity('')">
+
+    <label for="epost">Email:</label>
+    <input type="email" id="epost" name="epost" required 
+    oninvalid="this.setCustomValidity('Skriv inn epost adressen din her')"
+    oninput="this.setCustomValidity('')">
+
+    <label for="film">Film:</label>
+    <select name="film_navn" id="film_navn" required>
+
+        {% for film in filmer %}
+            <option value="{{film.navn}}">{{film.navn}} - Voksenpris:{{film.voksenpris}} - Barnepris:{{film.barnepris}} </option>
+        {% endfor %}
+
+    </select>
+
+    <label for="voksne">Voksnebiletter:</label>
+    <input type="number" min="0" id="voksne" name="voksne" required
+    oninvalid="this.setCustomValidity('Skriv inn antall Voksenbiletter')"  
+    oninput="this.setCustomValidity('')">
+    
+    <label for="barn">Barnebiletter:</label>
+    <input type="number" min="0" id="barn" name="barn" required
+    oninvalid="this.setCustomValidity('Skriv inn antall Barnebiletter')" 
+    oninput="this.setCustomValidity('')">
+    
+
+    <label for="briller">Jeg vil få 3d briller for 40kr per person.</label>
+    <input type="checkbox" name="briller" id="briller">
+
+    <label for="kommentar">Kommentar:</label>
+    <textarea name="kommentar" id="kommentar"></textarea>
+
+    <button type="submit">Send</button>
+
+</form>
+{% endblock %}

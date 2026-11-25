@@ -1,0 +1,16 @@
+{% extends "base.html" %} 
+
+
+{% block content %} 
+
+    <h1>Takk for bestillingen, {{ navn }}!</h1>
+    <p>Du vi få billetten din for "{{film_navn}}" på emailen "{{epost}}".</p>
+
+    {% if kommentar %}
+        <p>Kommentar: {{ kommentar }}</p>
+    {% endif %}
+
+    <p>pris: {{pris}}</p>
+
+
+{% endblock %}

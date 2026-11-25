@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title%}Forside{% endblock %}</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+    <a href="#innhold">Hopp til hovedinnhold</a>
+    <nav aria-label="Hovedmeny">
+        <h2><a href="{{url_for('index')}}">Forside</a></h2>
+        <h2><a href="{{url_for('bestilling')}}">Bestilling</a></h2>
+        <h2><a href="{{ url_for('kunder') }}">Kundeliste</a></h2>
+        <h2><a href="{{ url_for('ny_kunde') }}">Registrer kunde</a></h2>
+        <h2><a href="{{url_for('om')}}">Om</a></h2>
+    </nav>
+    <main>
+        {% block content %}
+        {% endblock %}
+
+    </main>
+    <footer>
+
+    </footer>
+</body>
+</html>
